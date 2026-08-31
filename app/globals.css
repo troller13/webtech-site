@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --color-black: #000000;
+  --color-bg: #121212;
+  --color-bg-soft: #1e1e1e;
+  --color-white: #ffffff;
+  --color-grey: #9c9c9c;
+  --color-line: rgba(255, 255, 255, 0.14);
+  --color-card: rgba(255, 255, 255, 0.05);
+}
+
+@theme inline {
+  --color-black: var(--color-black);
+  --color-bg: var(--color-bg);
+  --color-bg-soft: var(--color-bg-soft);
+  --color-white: var(--color-white);
+  --color-grey: var(--color-grey);
+  --color-line: var(--color-line);
+  --color-card: var(--color-card);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-sora);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-bg);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-white);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--font-sora), sans-serif;
+}
+
+/* Custom scrollbar to fit the dark, premium theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #565656;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom cursor: only ever active once CustomCursor.tsx confirms a fine-pointer, hover-capable device */
+body.has-custom-cursor .cursor-ring,
+body.has-custom-cursor .cursor-dot {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+}
+
+/* Marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
